@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grupo Pakita Party — Huánuco</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0B0620;
+    --bg2:#150B33;
+    --gold:#F4C542;
+    --purple:#7C3AED;
+    --violet:#5B21B6;
+    --pink:#FF2D8C;
+    --teal:#25E0C8;
+    --paper:#FFFFFF;
+    --ink:#F5F3FF;
+    --ink-soft:rgba(245,243,255,0.68);
+    --line:rgba(255,255,255,0.10);
+    --display:'Baloo 2', sans-serif;
+    --body:'Inter', sans-serif;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg); color:var(--ink); font-family:var(--body);
+    -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  }
+  a{color:inherit; text-decoration:none;}
+
+  /* NAV */
+  header{
+    position:sticky; top:0; z-index:80;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 28px; background:rgba(11,6,32,0.85); backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .brand{font-family:var(--display); font-weight:800; font-size:19px; letter-spacing:0.01em;}
+  .brand span{color:var(--gold);}
+  nav{display:flex; gap:26px; font-size:14px; font-weight:600; color:var(--ink-soft);}
+  nav a:hover{color:#fff;}
+  @media (max-width:760px){ nav{display:none;} }
+
+  /* HERO */
+  .hero{
+    position:relative; text-align:center; padding:100px 24px 80px;
+    background:
+      radial-gradient(circle at 15% 20%, rgba(124,58,237,0.35), transparent 45%),
+      radial-gradient(circle at 85% 15%, rgba(255,45,140,0.25), transparent 40%),
+      radial-gradient(circle at 50% 90%, rgba(37,224,200,0.18), transparent 50%),
+      var(--bg);
+    overflow:hidden;
+  }
+  .hero .tagline{
+    font-size:13px; letter-spacing:0.18em; text-transform:uppercase; color:var(--gold);
+    font-weight:700; margin-bottom:18px;
+  }
+  .hero h1{
+    font-family:var(--display); font-weight:800;
+    font-size:clamp(38px,7vw,72px); line-height:1.05;
+  }
+  .hero h1 .g{color:var(--gold);}
+  .hero p{
+    max-width:560px; margin:22px auto 34px; color:var(--ink-soft); font-size:17px;
+  }
+  .btn-row{display:flex; gap:14px; justify-content:center; flex-wrap:wrap;}
+  .btn{
+    padding:14px 28px; border-radius:999px; font-weight:700; font-size:14.5px;
+    display:inline-flex; align-items:center; gap:8px; transition:transform .2s ease;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn.gold{background:var(--gold); color:#20140A;}
+  .btn.outline{border:1.5px solid rgba(255,255,255,0.4); color:#fff;}
+
+  .service-nav{
+    display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-top:56px;
+  }
+  .service-nav a{
+    padding:10px 20px; border-radius:999px; font-size:13.5px; font-weight:700;
+    border:1px solid var(--line); background:rgba(255,255,255,0.04);
+  }
+  .service-nav a:hover{background:rgba(255,255,255,0.09);}
+
+  /* SERVICE SECTIONS */
+  section.service{
+    padding:90px 24px; position:relative;
+  }
+  .service-inner{
+    max-width:1080px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr;
+    gap:56px; align-items:center;
+  }
+  @media (max-width:860px){ .service-inner{grid-template-columns:1fr;} }
+
+  .service-badge{
+    display:inline-block; font-size:12px; font-weight:700; letter-spacing:0.1em;
+    text-transform:uppercase; padding:6px 14px; border-radius:999px; margin-bottom:18px;
+  }
+  .service h2{
+    font-family:var(--display); font-weight:800; font-size:clamp(30px,5vw,46px); line-height:1.05; margin-bottom:16px;
+  }
+  .service p.desc{color:var(--ink-soft); font-size:15.5px; line-height:1.6; margin-bottom:26px; max-width:460px;}
+
+  .feature-list{display:flex; flex-direction:column; gap:12px; margin-bottom:28px;}
+  .feature{
+    display:flex; align-items:center; gap:12px; font-size:14.5px; font-weight:500;
+  }
+  .feature .ic{
+    width:34px; height:34px; border-radius:10px; display:flex; align-items:center; justify-content:center;
+    font-size:16px; flex-shrink:0;
+  }
+
+  .badge-24{
+    display:inline-flex; align-items:center; gap:10px; padding:10px 18px; border-radius:14px;
+    font-weight:700; font-size:13.5px; margin-bottom:26px;
+  }
+
+  .visual{
+    border-radius:26px; height:340px; position:relative; overflow:hidden;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .visual .glyph{font-size:110px;}
+  .visual::after{
+    content:''; position:absolute; inset:0;
+    background:radial-gradient(circle at 30% 20%, rgba(255,255,255,0.14), transparent 60%);
+  }
+
+  /* AGENTE */
+  #agente{ background:linear-gradient(180deg, var(--bg) 0%, #14082E 100%); }
+  #agente .service-badge{background:rgba(244,197,66,0.15); color:var(--gold);}
+  #agente .feature .ic{background:rgba(244,197,66,0.15); color:var(--gold);}
+  #agente .badge-24{background:rgba(244,197,66,0.15); color:var(--gold);}
+  #agente .visual{background:linear-gradient(135deg,#3B2A6B,#1B0F3D);}
+  .op-grid{
+    display:grid; grid-template-columns:repeat(auto-fill,minmax(90px,1fr)); gap:10px; margin-top:8px;
+  }
+  .op-chip{
+    background:rgba(255,255,255,0.06); border:1px solid var(--line); border-radius:10px;
+    padding:10px 8px; text-align:center; font-size:12px; font-weight:600; color:var(--ink-soft);
+  }
+
+  /* ROBRA */
+  #robra{ background:linear-gradient(180deg, #14082E 0%, #1B0F3D 100%); }
+  #robra .service-badge{background:rgba(124,58,237,0.2); color:#C4B5FD;}
+  #robra .feature .ic{background:rgba(124,58,237,0.2); color:#C4B5FD;}
+  #robra .badge-24{background:rgba(124,58,237,0.2); color:#C4B5FD;}
+  #robra .visual{background:linear-gradient(135deg,#4C1D95,#1B0F3D);}
+  #robra .service-inner{direction:rtl;}
+  #robra .service-inner > *{direction:ltr;}
+
+  /* PARTY */
+  #party{ background:linear-gradient(180deg, #1B0F3D 0%, #21123F 100%); }
+  #party .service-badge{background:rgba(255,45,140,0.18); color:#FF7FBE;}
+  #party .feature .ic{background:rgba(37,224,200,0.18); color:var(--teal);}
+  #party .badge-24{background:rgba(255,45,140,0.18); color:#FF7FBE;}
+  #party .visual{background:linear-gradient(135deg,#701A5E,#1B0F3D);}
+  .chip-row{display:flex; gap:10px; flex-wrap:wrap; margin-top:6px;}
+  .chip{
+    padding:8px 14px; border-radius:999px; font-size:12.5px; font-weight:700;
+    background:rgba(37,224,200,0.14); color:var(--teal); border:1px solid rgba(37,224,200,0.3);
+  }
+
+  /* CONTACT / ZONE */
+  .zone{
+    padding:80px 24px; text-align:center;
+    background:radial-gradient(circle at 50% 0%, rgba(124,58,237,0.25), transparent 55%), #150B33;
+  }
+  .zone h2{font-family:var(--display); font-weight:800; font-size:clamp(28px,5vw,42px); margin-bottom:14px;}
+  .zone p{color:var(--ink-soft); max-width:520px; margin:0 auto 30px;}
+
+  .contact-card{
+    max-width:760px; margin:0 auto; background:rgba(255,255,255,0.04);
+    border:1px solid var(--line); border-radius:22px; padding:34px 30px;
+    display:grid; grid-template-columns:1fr 1fr; gap:22px; text-align:left;
+  }
+  @media (max-width:640px){ .contact-card{grid-template-columns:1fr;} }
+  .contact-item{display:flex; gap:14px; align-items:flex-start;}
+  .contact-item .ic{font-size:20px;}
+  .contact-item h4{font-size:14px; margin-bottom:4px;}
+  .contact-item p{font-size:13.5px; color:var(--ink-soft);}
+
+  footer{
+    padding:36px 24px; text-align:center; font-size:12.5px; color:var(--ink-soft);
+    border-top:1px solid var(--line);
+  }
+  footer .socials{display:flex; gap:14px; justify-content:center; margin-bottom:14px;}
+  footer .socials a{
+    width:36px; height:36px; border-radius:50%; border:1px solid var(--line);
+    display:flex; align-items:center; justify-content:center; font-size:14px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">GRUPO <span>PAKITA</span> PARTY</div>
+  <nav>
+    <a href="#agente">Multi Agente</a>
+    <a href="#robra">Robra Express</a>
+    <a href="#party">Pakita Party</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="tagline">Huánuco · Rápido · Seguro · Confiable</div>
+  <h1>Tres servicios,<br><span class="g">un solo equipo</span> de confianza.</h1>
+  <p>Tu agente financiero, tu delivery y tu fiesta perfecta — todo en un mismo grupo local que te atiende en todo Huánuco.</p>
+  <div class="btn-row">
+    <a class="btn gold" href="https://wa.me/51976529707" target="_blank">💬 Escribir por WhatsApp</a>
+    <a class="btn outline" href="#contacto">Ver contacto</a>
+  </div>
+  <div class="service-nav">
+    <a href="#agente">🏦 Multi Agente</a>
+    <a href="#robra">🏍️ Robra Express</a>
+    <a href="#party">🎉 D'Pakita Party</a>
+  </div>
+</section>
+
+<section class="service" id="agente">
+  <div class="service-inner">
+    <div>
+      <span class="service-badge">Servicios financieros</span>
+      <h2>Multi Agente<br>D'Pakita Party</h2>
+      <div class="badge-24">⏱ Atención 08:00 am – 22:00 pm</div>
+      <p class="desc">Retiros, depósitos, transferencias, pago de servicios y recargas — todas tus operaciones bancarias y de servicios en un solo lugar, rápido y seguro.</p>
+      <div class="feature-list">
+        <div class="feature"><span class="ic">💵</span> Retiros, depósitos y transferencias</div>
+        <div class="feature"><span class="ic">📱</span> Pagos de servicios: agua, luz, cable y más</div>
+        <div class="feature"><span class="ic">💳</span> Recargas y pago de créditos</div>
+        <div class="feature"><span class="ic">📦</span> Envíos y cobros nacionales</div>
+        <div class="feature"><span class="ic">🛡️</span> Seguros — rápido y confiable</div>
+      </div>
+      <div class="op-grid">
+        <div class="op-chip">BCP</div><div class="op-chip">Interbank</div><div class="op-chip">BBVA</div>
+        <div class="op-chip">Scotiabank</div><div class="op-chip">Yape</div><div class="op-chip">Plin</div>
+        <div class="op-chip">Western Union</div><div class="op-chip">MoneyGram</div><div class="op-chip">Bitel</div>
+        <div class="op-chip">Entel</div><div class="op-chip">Movistar</div><div class="op-chip">SOAT</div>
+      </div>
+    </div>
+    <div class="visual"><div class="glyph">🏧</div></div>
+  </div>
+</section>
+
+<section class="service" id="robra">
+  <div class="service-inner">
+    <div>
+      <span class="service-badge">Taxi moto & delivery</span>
+      <h2>Robra Express</h2>
+      <div class="badge-24">⏱ Atención las 24 horas</div>
+      <p class="desc">Tu destino y tus encargos en buenas manos. Movilidad y delivery a todo Huánuco, con seguimiento y trato personalizado.</p>
+      <div class="feature-list">
+        <div class="feature"><span class="ic">📦</span> Delivery a todo Huánuco</div>
+        <div class="feature"><span class="ic">🧳</span> Recojo y entrega de encomiendas</div>
+        <div class="feature"><span class="ic">🛒</span> Compras y pagos por encargo</div>
+        <div class="feature"><span class="ic">🧑‍💼</span> Servicio personalizado</div>
+      </div>
+      <a class="btn gold" href="https://wa.me/51976529707" target="_blank">🏍️ Pedir moto ahora</a>
+    </div>
+    <div class="visual"><div class="glyph">🏍️</div></div>
+  </div>
+</section>
+
+<section class="service" id="party">
+  <div class="service-inner">
+    <div>
+      <span class="service-badge">Decoraciones & animación</span>
+      <h2>D'Pakita Party</h2>
+      <div class="badge-24">⏱ Atención de 07:00 a 22:00</div>
+      <p class="desc">Decoraciones temáticas, animación y alquiler de mobiliario para que tu celebración quede exactamente como la imaginaste.</p>
+      <div class="feature-list">
+        <div class="feature"><span class="ic">🎈</span> Decoraciones temáticas</div>
+        <div class="feature"><span class="ic">🎭</span> Animación para todo tipo de evento</div>
+        <div class="feature"><span class="ic">🪑</span> Alquiler de sillas y mobiliario</div>
+      </div>
+      <div class="chip-row">
+        <span class="chip">Cumpleaños</span>
+        <span class="chip">Bautizos</span>
+        <span class="chip">Matrimonios</span>
+        <span class="chip">Baby shower</span>
+        <span class="chip">Corporativos</span>
+      </div>
+    </div>
+    <div class="visual"><div class="glyph">🎉</div></div>
+  </div>
+</section>
+
+<section class="zone" id="contacto">
+  <h2>Un solo número para todo</h2>
+  <p>Escríbenos por WhatsApp o llámanos — te atendemos en cualquiera de nuestros tres servicios.</p>
+  <div class="contact-card">
+    <div class="contact-item"><span class="ic">💬</span><div><h4>WhatsApp / Llamadas</h4><p>976 529 707 · 927 459 295</p></div></div>
+    <div class="contact-item"><span class="ic">📍</span><div><h4>Dirección</h4><p>Pasaje Soberón 232 — Moras<br>(Entre 14 de Agosto con 17 de San Martín)</p></div></div>
+    <div class="contact-item"><span class="ic">🗺️</span><div><h4>Cobertura</h4><p>Atención rápida y segura en todo Huánuco</p></div></div>
+    <div class="contact-item"><span class="ic">⏱️</span><div><h4>Horarios</h4><p>Multi Agente 8am–10pm · Robra Express 24h · Pakita Party 7am–10pm</p></div></div>
+  </div>
+</section>
+
+<footer>
+  <div class="socials">
+    <a href="#" title="TikTok">🎵</a>
+    <a href="#" title="Facebook">📘</a>
+  </div>
+  <p>© 2026 Grupo Pakita Party · Huánuco, Perú</p>
+</footer>
+
+</body>
+</html>
